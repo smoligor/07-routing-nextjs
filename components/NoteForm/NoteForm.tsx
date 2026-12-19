@@ -4,15 +4,14 @@ import { ErrorMessage, Field, Form, Formik } from 'formik';
 import type { FormikHelpers } from 'formik';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import * as Yup from 'yup';
-import { createNote } from '@/lib/api';
-import type { NewNote, NoteTag } from '@/types/note';
+import { createNote } from '@/lib/api/notes';
+import { NOTE_TAGS } from '@/lib/tags';
+import type { NewNote } from '@/types/note';
 import css from './NoteForm.module.css';
 
 interface NoteFormProps {
   onClose: () => void;
 }
-
-const tags: NoteTag[] = ['Todo', 'Work', 'Personal', 'Meeting', 'Shopping'];
 
 const initialValues: NewNote = {
   title: '',
@@ -27,7 +26,7 @@ const validationSchema = Yup.object({
     .required('Title is required'),
   content: Yup.string().max(500, 'Content must be at most 500 characters'),
   tag: Yup.string()
-    .oneOf(tags, 'Choose one of the available tags')
+    .oneOf(NOTE_TAGS, 'Choose one of the available tags')
     .required('Tag is required'),
 });
 
@@ -82,7 +81,7 @@ export default function NoteForm({ onClose }: NoteFormProps) {
           <div className={css.formGroup}>
             <label htmlFor="tag">Tag</label>
             <Field as="select" id="tag" name="tag" className={css.select}>
-              {tags.map((tag) => (
+              {NOTE_TAGS.map((tag) => (
                 <option key={tag} value={tag}>
                   {tag}
                 </option>
