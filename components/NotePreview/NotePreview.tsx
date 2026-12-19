@@ -27,8 +27,8 @@ export default function NotePreview({ note, onClose }: NotePreviewProps) {
         </button>
         <div className={css.header}>
           <h2>{note.title}</h2>
-          <p className={css.tag}>{note.tag}</p>
         </div>
+        <p className={css.tag}>{note.tag}</p>
         <p className={css.content}>{note.content}</p>
         <p className={css.date}>{date}</p>
       </div>
