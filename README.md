@@ -67,4 +67,4 @@ use-debounce, CSS Modules, Prettier.
 
 The app talks to `https://notehub-public.goit.study/api` and sends the token
 from `NEXT_PUBLIC_NOTEHUB_TOKEN` in the `Authorization: Bearer` header. API
-functions live in `lib/api/`.
+functions live in `lib/api/` and are exposed through `lib/api.ts`.
